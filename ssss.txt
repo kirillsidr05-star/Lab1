@@ -1,0 +1,21 @@
+-- Главная таблица: Факультеты
+CREATE TABLE Faculties (
+    Faculty_ID SERIAL PRIMARY KEY,          -- код факультета (автоинкремент)
+    Faculty_Name VARCHAR(100) NOT NULL,     -- название факультета
+    Foundation_Date DATE NOT NULL,          -- дата основания
+    Activity TEXT NOT NULL,                 -- род деятельности
+    Max_Students INT NOT NULL               -- максимальное количество студентов
+);
+
+-- Зависимая таблица: Кафедры
+CREATE TABLE Departments (
+    Department_ID SERIAL PRIMARY KEY,       -- код кафедры (автоинкремент)
+    Faculty_ID INT NOT NULL,                -- код факультета (внешний ключ)
+    Department_Name VARCHAR(100) NOT NULL,  -- название кафедры
+    Head_of_Department VARCHAR(100) NOT NULL, -- заведующий кафедрой
+    Is_Graduating BOOLEAN NOT NULL,         -- выпускающая кафедра (да/нет)
+    Website VARCHAR(100),                   -- сайт (может быть пустым)
+    Phone VARCHAR(20),                      -- телефон (может быть пустым)
+    FOREIGN KEY (Faculty_ID) REFERENCES Faculties(Faculty_ID)
+    ON UPDATE CASCADE ON DELETE CASCADE
+);
